@@ -48,7 +48,7 @@ def version():
 
 
 def main(args: Sequence[str] | None = None):
-    print_version(dragonpy)
+    print_version(module=dragonpy, project_name='dragonpy')
 
     if len(sys.argv) >= 2:
         # Check if we can just pass a command call to origin CLI:

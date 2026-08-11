@@ -479,6 +479,7 @@ To make a new release, do this:
 [comment]: <> (✂✂✂ auto generated history start ✂✂✂)
 
 * [v0.10.0](https://github.com/jedie/DragonPy/compare/v0.9.3...v0.10.0)
+  * 2026-08-11 - apply manageprojects update
   * 2026-08-11 - Update requirements
   * 2026-08-05 - Bump cryptography from 46.0.7 to 50.0.0
   * 2026-07-10 - Bump pip from 25.3 to 26.1.2

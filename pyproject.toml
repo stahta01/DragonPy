@@ -90,6 +90,8 @@ extend-select = [
 ignore = [
     "E402", # https://docs.astral.sh/ruff/rules/module-import-not-at-top-of-file/
     "E731", # https://docs.astral.sh/ruff/rules/lambda-assignment/
+    "PLW1508", # Invalid type for environment variable default
+    "C408", # Unnecessary `dict()` call (rewrite as a literal)
 ]
 
 [tool.ruff.lint.isort]
@@ -101,14 +103,16 @@ quote-style = "single"
 
 
 [tool.coverage.run]
+# https://coverage.readthedocs.io/en/latest/config.html#run
 branch = true
 parallel = true
 concurrency = ["multiprocessing"]
 source = ['.']
 command_line = '-m unittest --verbose --locals --buffer'
+data_file = ".coverage_data/.coverage"
 
 [tool.coverage.report]
-omit = ['.*', '*/tests/*']
+omit = ['.*', '*/tests/*', 'noxfile.py']
 skip_empty = true
 fail_under = 30
 show_missing = true
@@ -141,6 +145,7 @@ applied_migrations = [
     "4662321", # 2025-04-22T20:40:34+02:00
     "95a3003", # 2025-11-28T22:00:56+01:00
     "af6dd62", # 2026-01-26T16:04:53+01:00
+    "3eb2a65", # 2026-08-08T21:55:32+02:00
 ]
 
 [manageprojects.cookiecutter_context.cookiecutter]
