@@ -76,7 +76,7 @@ def print_block_table(block_codepoints):
     for block in block_codepoints:
         byte_no = bits2codepoint(block)
         character = chr(byte_no)
-        print(f"{list2str(block)} {hex(byte_no):>4} {byte_no:>3} {repr(character)}")
+        print(f"{list2str(block)} {hex(byte_no):>4} {byte_no:>3} {character!r}")
 
 
 def print_as_hex(block_codepoints):
@@ -143,7 +143,7 @@ class BitstreamHandlerBase:
 
     def get_block_info(self, codepoint_stream):
         block_type = next(codepoint_stream)
-        log.info(f"raw block type: {hex(block_type)} ({repr(block_type)})")
+        log.info(f"raw block type: {hex(block_type)} ({block_type!r})")
 
         block_length = next(codepoint_stream)
 
@@ -332,7 +332,7 @@ def print_bit_list_stats(bit_list):
         elif bit == 0:
             negative_count += 1
         else:
-            raise TypeError(f"Not a bit: {repr(bit)}")
+            raise TypeError(f"Not a bit: {bit!r}")
     print(f"{positive_count:d} positive bits and {negative_count:d} negative bits")
 
 

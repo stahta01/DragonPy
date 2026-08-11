@@ -36,7 +36,7 @@ def is_bit_set(value, bit):
     >>> is_bit_set(int('1111000011110000', 2), bit=12)
     True
     """
-    return False if value & 2 ** bit == 0 else True
+    return value & 2 ** bit != 0
 
 
 def get_bit(value, bit):

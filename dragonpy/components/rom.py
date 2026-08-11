@@ -15,7 +15,7 @@ from urllib.error import URLError
 from urllib.request import urlopen
 from zipfile import BadZipFile
 
-from rich import print  # noqa
+from rich import print
 
 import dragonpy
 

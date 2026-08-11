@@ -34,9 +34,7 @@ class BaseConfig:
             if isinstance(value, int):
 
                 bit_string = byte2bit_string(value)
-                print("{:>20} = {:<4} (in hex: {:>7} - binary: {})".format(
-                    name, value, repr(hex(value)), bit_string
-                ))
+                print(f"{name:>20} = {value:<4} (in hex: {hex(value)!r:>7} - binary: {bit_string})")
             else:
                 print(f"{name:>20} = {value}")
 

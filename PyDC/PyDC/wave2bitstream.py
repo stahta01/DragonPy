@@ -68,9 +68,7 @@ class WaveBase:
             typecode = WAV_ARRAY_TYPECODE[samplewidth]
         except KeyError:
             raise NotImplementedError(
-                "Only %s wave files are supported, yet!" % (
-                    ", ".join(["%sBit" % (i * 8) for i in list(WAV_ARRAY_TYPECODE.keys())])
-                )
+                "Only {} wave files are supported, yet!".format(", ".join(["%sBit" % (i * 8) for i in list(WAV_ARRAY_TYPECODE.keys())]))
             )
         return typecode
 
@@ -115,7 +113,7 @@ class Wave2Bitstream(WaveBase):
         try:
             self.wavefile = wave.open(wave_filename, "rb")
         except OSError as err:
-            msg = f"Error opening {repr(wave_filename)}: {err}"
+            msg = f"Error opening {wave_filename!r}: {err}"
             log.error(msg)
             sys.stderr.write(msg)
             sys.exit(-1)
@@ -125,7 +123,7 @@ class Wave2Bitstream(WaveBase):
         self.frame_count = self.wavefile.getnframes()
         print("Number of audio frames:", self.frame_count)
 
-        self.min_volume = int(round(self.max_value * cfg.MIN_VOLUME_RATIO / 100))
+        self.min_volume = round(self.max_value * cfg.MIN_VOLUME_RATIO / 100)
         print(f"Ignore sample lower than {cfg.MIN_VOLUME_RATIO:.1f}% = {self.min_volume:d}")
 
         self.half_sinus = False  # in trigger yield the full cycle
@@ -156,7 +154,7 @@ class Wave2Bitstream(WaveBase):
 
     def _print_status(self, process_info):
         percent = float(self.wave_pos) / self.frame_count * 100
-        rest, eta, rate = process_info.update(self.wave_pos)
+        _rest, eta, rate = process_info.update(self.wave_pos)
         sys.stdout.write(
             f"\r{percent:.1f}% wav pos:{self.pformat_pos()} - eta: {eta} (rate: {rate:d}Frames/sec)       ")
         sys.stdout.flush()
@@ -201,9 +199,9 @@ class Wave2Bitstream(WaveBase):
         print("Found this zeror crossing timings in the wave file:")
         print()
 
-        for duration, count in sorted(list(statistics.items()), reverse=True):
+        for duration, count in sorted(statistics.items(), reverse=True):
             hz = duration2hz(duration, self.framerate / 2)
-            w = int(round(float(width) / max_count * count))
+            w = round(float(width) / max_count * count)
             stars = "*" * w
             print(f"{hz:>5}Hz ({duration:>5} Samples) exist: {count:>4} {stars}")
 
@@ -306,10 +304,8 @@ class Wave2Bitstream(WaveBase):
                         )
                 yield 1
                 bit_one_count += 1
-                if hz < one_hz_min:
-                    one_hz_min = hz
-                if hz > one_hz_max:
-                    one_hz_max = hz
+                one_hz_min = min(one_hz_min, hz)
+                one_hz_max = max(one_hz_max, hz)
                 one_hz_avg = average(one_hz_avg, hz, bit_one_count)
             elif bit_nul_min_duration < duration < bit_nul_max_duration:
                 hz = self._duration2hz(duration)
@@ -318,10 +314,8 @@ class Wave2Bitstream(WaveBase):
                         )
                 yield 0
                 bit_nul_count += 1
-                if hz < nul_hz_min:
-                    nul_hz_min = hz
-                if hz > nul_hz_max:
-                    nul_hz_max = hz
+                nul_hz_min = min(nul_hz_min, hz)
+                nul_hz_max = max(nul_hz_max, hz)
                 nul_hz_avg = average(nul_hz_avg, hz, bit_nul_count)
             else:
                 hz = self._duration2hz(duration)
@@ -385,7 +379,7 @@ class Wave2Bitstream(WaveBase):
         neg_null_transit = [(self.cfg.END_COUNT, 0), (0, self.cfg.END_COUNT)]
 
         if self.cfg.MID_COUNT > 3:
-            mid_index = int(round(self.cfg.MID_COUNT / 2.0))
+            mid_index = round(self.cfg.MID_COUNT / 2.0)
         else:
             mid_index = 0
 
@@ -427,9 +421,9 @@ class Wave2Bitstream(WaveBase):
 
         for value_tuples in iter_steps(wave_values_generator, avg_count):
             values = [i[1] for i in value_tuples]
-            avg_value = int(round(
+            avg_value = round(
                 float(sum(values)) / avg_count
-            ))
+            )
             if tlm:
                 msg = tlm.feed(avg_value)
                 percent = 100.0 / self.max_value * abs(avg_value)
@@ -453,7 +447,7 @@ class Wave2Bitstream(WaveBase):
 
         # Use only a read size which is a quare divider of the samplewidth
         # Otherwise array.array will raise: ValueError: string length not a multiple of item size
-        divider = int(round(float(WAVE_READ_SIZE) / self.samplewidth))
+        divider = round(float(WAVE_READ_SIZE) / self.samplewidth)
         read_size = self.samplewidth * divider
         if read_size != WAVE_READ_SIZE:
             log.info(f"Real use wave read size: {read_size:d} Bytes")
@@ -480,7 +474,7 @@ class Wave2Bitstream(WaveBase):
                 #     ValueError: string length not a multiple of item size
                 # Work-a-round: Skip the last frames of this block
                 frame_count = len(frames)
-                divider = int(math.floor(float(frame_count) / self.samplewidth))
+                divider = math.floor(float(frame_count) / self.samplewidth)
                 new_count = self.samplewidth * divider
                 frames = frames[:new_count]  # skip frames
                 log.error(
@@ -514,9 +508,9 @@ class Bitstream2Wave(WaveBase):
         self.cfg = cfg
 
         wave_max_value = MAX_VALUES[self.cfg.SAMPLEWIDTH]
-        self.used_max_values = int(round(
+        self.used_max_values = round(
             float(wave_max_value) / 100 * self.cfg.VOLUME_RATIO
-        ))
+        )
         log.info(
             f"Create {HUMAN_SAMPLEWIDTH[self.cfg.SAMPLEWIDTH]} wave file"
             f" with {self.cfg.FRAMERATE}Hz and {self.used_max_values} max volumen ({self.cfg.VOLUME_RATIO}%)"
@@ -531,7 +525,7 @@ class Bitstream2Wave(WaveBase):
         try:
             self.wavefile = wave.open(destination_filepath, "wb")
         except OSError as err:
-            log.error(f"Error opening {repr(destination_filepath)}: {err}")
+            log.error(f"Error opening {destination_filepath!r}: {err}")
             sys.exit(-1)
 
         self.wavefile.setnchannels(1)  # Mono
@@ -581,7 +575,7 @@ class Bitstream2Wave(WaveBase):
 
     def write_silence(self, sec):
         start_pos = self.pformat_pos()
-        silence = [0x00] * int(round(sec * self.framerate))
+        silence = [0x00] * round(sec * self.framerate)
 
         packed_samples = self.pack_values(silence)
 

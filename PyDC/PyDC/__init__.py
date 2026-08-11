@@ -39,11 +39,11 @@ def convert(source_file, destination_file, cfg):
 
     if source_ext not in (".wav", ".cas", ".bas"):
         raise AssertionError(
-            "Source file type %r not supported." % repr(source_ext)
+            f"Source file type {repr(source_ext)!r} not supported."
         )
     if dest_ext not in (".wav", ".cas", ".bas"):
         raise AssertionError(
-            "Destination file type %r not supported." % repr(dest_ext)
+            f"Destination file type {repr(dest_ext)!r} not supported."
         )
 
     print(f"Convert {source_ext} -> {dest_ext}")

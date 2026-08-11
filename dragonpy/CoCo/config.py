@@ -52,7 +52,6 @@ class CoCo2bCfg(Dragon32Cfg):
     $a000-$bfff - 'bas13.rom'    - size: $1fff (dez.: 8191) Bytes
     $8000-$9fff - 'extbas11.rom' - size: $1fff (dez.: 8191) Bytes
     """
-    ROM_START = 0x8000
     DEFAULT_ROMS = (
         CoCo2b_ExtendedBasic11_ROM(address=0x8000, max_size=0x4000),
         CoCo2b_Basic13_ROM(address=0xA000, max_size=0x4000),

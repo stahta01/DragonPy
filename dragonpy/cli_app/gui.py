@@ -2,7 +2,7 @@ import locale
 
 from cli_base.cli_tools.verbosity import setup_logging
 from cli_base.tyro_commands import TyroVerbosityArgType
-from rich import print  # noqa
+from rich import print
 
 from basic_editor.editor import run_basic_editor
 from dragonpy.cli_app import app
@@ -31,7 +31,7 @@ def run(
     verbosity: int = 0,  # TODO: use TyroVerbosityArgType
 ):
     """Run a machine emulation"""
-    machine_run_func, MachineConfigClass = machine_dict[machine]
+    machine_run_func, _MachineConfigClass = machine_dict[machine]
     print(f'Use machine func: {machine_run_func.__name__}')
     cfg_dict = {
         'verbosity': verbosity,  # TODO: Remove and use only logging
@@ -48,7 +48,7 @@ def editor(machine: TyroMachineArgType, verbosity: TyroVerbosityArgType):
     Run only the BASIC editor
     """
     setup_logging(verbosity=verbosity)
-    machine_run_func, MachineConfigClass = machine_dict[machine]
+    _machine_run_func, MachineConfigClass = machine_dict[machine]
     cfg_dict = {
         'verbosity': int(verbosity),
         'trace': False,

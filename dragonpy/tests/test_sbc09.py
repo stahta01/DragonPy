@@ -41,7 +41,7 @@ def extract_s_record_data(srec):
             result.append(data)
 #        print record_type, data_len, addr, data, checksum
 
-        raw_offset_srec = ''.join([record_type, data_len, addr, data])
+        raw_offset_srec = f"{record_type}{data_len}{addr}{data}"
         int_checksum = srecord_utils.compute_srec_checksum(raw_offset_srec)
         checksum2 = srecord_utils.int_to_padded_hex_byte(int_checksum)
         if not checksum == checksum2:
@@ -75,7 +75,7 @@ class Test_sbc09(Test6809_sbc09_Base):
             self.periphery.add_to_input_queue(
                 f'H100+{i:X}\r\n'
             )
-            op_call_count, cycles, output = self._run_until_newlines(
+            _op_call_count, _cycles, output = self._run_until_newlines(
                 newline_count=2, max_ops=700
             )
 #            print op_call_count, cycles, output
@@ -92,7 +92,7 @@ class Test_sbc09(Test6809_sbc09_Base):
             self.periphery.add_to_input_queue(
                 f'H100-{i:X}\r\n'
             )
-            op_call_count, cycles, output = self._run_until_newlines(
+            _op_call_count, _cycles, output = self._run_until_newlines(
                 newline_count=2, max_ops=700
             )
 #            print op_call_count, cycles, output
@@ -102,7 +102,7 @@ class Test_sbc09(Test6809_sbc09_Base):
 
     def test_dump_registers(self):
         self.periphery.add_to_input_queue('r\r\n')
-        op_call_count, cycles, output = self._run_until_newlines(
+        _op_call_count, _cycles, output = self._run_until_newlines(
             newline_count=3, max_ops=2200
         )
 #         print op_call_count, cycles, output
@@ -122,7 +122,7 @@ class Test_sbc09(Test6809_sbc09_Base):
 #        print command
 
         self.periphery.add_to_input_queue(command)
-        op_call_count, cycles, output = self._run_until_newlines(
+        _op_call_count, _cycles, output = self._run_until_newlines(
             newline_count=18,
             max_ops=180000
         )
@@ -144,7 +144,7 @@ class Test_sbc09(Test6809_sbc09_Base):
             reference = f.read(byte_count)
 
         # reference = [ord(char) for char in reference]
-        reference = "".join(["%02X" % byte for byte in reference])
+        reference = "".join([f"{byte:02X}" for byte in reference])
 
         # split into chunks of 32 bytes (same a extraced S-Record)
         # for better error messages in assertEqual() ;)
@@ -178,7 +178,7 @@ class Test_sbc09(Test6809_sbc09_Base):
         """
         self.cpu.cfg.trace = True
         self.periphery.add_to_input_queue('UE400,16\r\n')
-        op_call_count, cycles, output = self._run_until_newlines(
+        _op_call_count, _cycles, output = self._run_until_newlines(
             newline_count=11, max_ops=13600
         )
 #        print op_call_count, cycles, len(output), pprint.pformat(output)

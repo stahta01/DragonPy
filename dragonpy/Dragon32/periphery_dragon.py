@@ -106,13 +106,13 @@ class Dragon32PeripheryUnittest(Dragon32PeripheryBase):
         add_to_input_queue(self.user_input_queue, txt)
 
     def to_line_buffer(self, cpu_cycles, op_address, address, value):
-        char, color = self.charmap[value]
+        char, _color = self.charmap[value]
 #        log.critical(
 #            "%04x| *** Display write $%02x ***%s*** %s at $%04x",
 #            op_address, value, repr(char), color, address
 #        )
         position = address - 0x400
-        column, row = divmod(position, self.rows)
+        column, _row = divmod(position, self.rows)
 
         if column != self.old_columns:
             if self.old_columns is not None:
@@ -146,7 +146,7 @@ class Dragon32PeripheryUnittest(Dragon32PeripheryBase):
         old_columns = None
         for address, char in sorted(self.display_buffer.items()):
             position = address - 0x400
-            column, row = divmod(position, self.rows)
+            column, _row = divmod(position, self.rows)
             if column != old_columns:
                 if old_columns is not None:
                     output_lines.append("")

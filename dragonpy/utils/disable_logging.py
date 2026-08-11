@@ -22,17 +22,15 @@ if __name__ == "__main__":
 
     in_log = 0
 
-    with open(sourcefile) as infile:
-        with open(temp_file, "w") as outfile:
-            for line in infile:
-                #             print line
-                if not line.strip().startswith("#"):
-                    if in_log or "log." in line:
-                        line = f"#{line}"
-                        in_log += line.count("(")
-                        in_log -= line.count(")")
+    with open(sourcefile) as infile, open(temp_file, "w") as outfile:
+        for line in infile:
+            #             print line
+            if not line.strip().startswith("#") and (in_log or "log." in line):
+                line = f"#{line}"
+                in_log += line.count("(")
+                in_log -= line.count(")")
 
-                outfile.write(line)
+            outfile.write(line)
 
     print(f"{temp_file!r} written.")
 

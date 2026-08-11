@@ -40,7 +40,7 @@ class Test_Dragon32_BASIC(Test6809_Dragon32_Base):
 
     def test_poke(self):
         self.periphery.add_to_input_queue('POKE &H05ff,88\r')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=114000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=114000)
 #        print op_call_count, cycles, output
         self.assertEqual(output,
                          ['POKE &H05FF,88', 'OK', 'X']
@@ -55,7 +55,7 @@ class Test_Dragon32_BASIC(Test6809_Dragon32_Base):
             '20B=2\r'
             'LIST\r'
         )
-        op_call_count, cycles, output = self._run_until_OK(max_ops=143000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=143000)
 #        print op_call_count, cycles, output
         self.assertEqual(output,
                          ['10A=1', '20B=2', 'LIST', '10 A=1', '20 B=2', 'OK']
@@ -74,7 +74,7 @@ class Test_Dragon32_BASIC(Test6809_Dragon32_Base):
 
         # Check the lising
         self.periphery.add_to_input_queue('LIST\r')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=4000000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=4000000)
 #        print op_call_count, cycles, output
         self.assertEqual(output,
                          ['LIST', '10 ?123', '20 PRINT "FOO"', 'OK']

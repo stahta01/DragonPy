@@ -266,8 +266,8 @@ class BaseTkinterGUI:
 
         if self.runtime_cfg.speedlimit:
             msg += (
-                " (Burst delay: %f)\nSpeed target: %s cylces/sec - diff: %s cylces/sec"
-            ) % (
+                " (Burst delay: {:f})\nSpeed target: {} cylces/sec - diff: {} cylces/sec"
+            ).format(
                 self.machine.cpu.delay,
                 locale_format_number(self.runtime_cfg.cycles_per_sec),
                 locale_format_number(
@@ -387,7 +387,7 @@ class DragonTkinterGUI(BaseTkinterGUI):
             return lines
 
         lines = format_dump(dump, start_addr, end_addr)
-        messagebox.showinfo("TODO", "dump_program:\n%s" % "\n".join(lines))
+        messagebox.showinfo("TODO", "dump_program:\n{}".format("\n".join(lines)))
 
 
 class ScrolledTextGUI(BaseTkinterGUI):

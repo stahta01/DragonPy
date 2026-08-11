@@ -47,49 +47,49 @@ class PyDC_CLI(Base_CLI):
             "--bit_one_hz", type=int, default=self.cfg.BIT_ONE_HZ,
             help=(
                 "Frequency of bit '1' in Hz"
-                " (default: %s)"
-            ) % self.cfg.BIT_ONE_HZ
+                f" (default: {self.cfg.BIT_ONE_HZ})"
+            )
         )
         self.parser.add_argument(
             "--bit_nul_hz", type=int, default=self.cfg.BIT_NUL_HZ,
             help=(
                 "Frequency of bit '0' in Hz"
-                " (default: %s)"
-            ) % self.cfg.BIT_NUL_HZ
+                f" (default: {self.cfg.BIT_NUL_HZ})"
+            )
         )
 
         self.parser.add_argument(
             "--hz_variation", type=int, default=self.cfg.HZ_VARIATION,
             help=(
                 "How much Hz can signal scatter to match 1 or 0 bit ?"
-                " (default: %s)"
-            ) % self.cfg.HZ_VARIATION
+                f" (default: {self.cfg.HZ_VARIATION})"
+            )
         )
 
         self.parser.add_argument(
             "--min_volume_ratio", type=int, default=self.cfg.MIN_VOLUME_RATIO,
-            help="percent volume to ignore sample (default: %s)" % self.cfg.MIN_VOLUME_RATIO
+            help=f"percent volume to ignore sample (default: {self.cfg.MIN_VOLUME_RATIO})"
         )
         self.parser.add_argument(
             "--avg_count", type=int, default=self.cfg.AVG_COUNT,
             help=(
                 "How many samples should be merged into a average value?"
-                " (default: %s)"
-            ) % self.cfg.AVG_COUNT
+                f" (default: {self.cfg.AVG_COUNT})"
+            )
         )
         self.parser.add_argument(
             "--end_count", type=int, default=self.cfg.END_COUNT,
             help=(
                 "Sample count that must be pos/neg at once"
-                " (default: %s)"
-            ) % self.cfg.END_COUNT
+                f" (default: {self.cfg.END_COUNT})"
+            )
         )
         self.parser.add_argument(
             "--mid_count", type=int, default=self.cfg.MID_COUNT,
             help=(
                 "Sample count that can be around null"
-                " (default: %s)"
-            ) % self.cfg.MID_COUNT
+                f" (default: {self.cfg.MID_COUNT})"
+            )
         )
 
         self.parser.add_argument(
@@ -104,11 +104,11 @@ class PyDC_CLI(Base_CLI):
         args = super().parse_args()
 
         self.source_file = args.src
-        print("source file.......: %s" % self.source_file)
+        print(f"source file.......: {self.source_file}")
 
         if args.dst:
             self.destination_file = args.dst
-            print("destination file..: %s" % self.destination_file)
+            print(f"destination file..: {self.destination_file}")
 
         return args
 
@@ -121,7 +121,7 @@ class PyDC_CLI(Base_CLI):
             self.logfilename = dest_filename + ".log"
         else:
             self.logfilename = source_filename + ".log"
-        log.info("Logfile: %s" % self.logfilename)
+        log.info(f"Logfile: {self.logfilename}")
 
         self.setup_logging(self.args)  # XXX: setup logging after the logfilename is set!
 

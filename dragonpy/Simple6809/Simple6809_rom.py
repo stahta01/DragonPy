@@ -45,8 +45,8 @@ class Simple6809Rom(ROMFile):
                 if namelist != self.ARCHIVE_NAMES:
                     msg = (
                         "Wrong archive content?!?"
-                        " namelist should be: %r"
-                    ) % self.ARCHIVE_NAMES
+                        f" namelist should be: {self.ARCHIVE_NAMES!r}"
+                    )
                     log.error(msg)
                     raise RuntimeError(msg)
 

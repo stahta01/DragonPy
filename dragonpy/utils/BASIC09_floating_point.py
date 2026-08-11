@@ -52,7 +52,7 @@ class BASIC09FloatingPoint:
             current_byte = 0
             for bit_no in reversed(list(range(8))):
                 pos += 1
-                bit_value = decimal.Decimal(1.0) / decimal.Decimal(2) ** decimal.Decimal(pos)
+                bit_value = decimal.Decimal("1.0") / decimal.Decimal(2) ** decimal.Decimal(pos)
                 if value >= bit_value:
                     value -= bit_value
                     current_byte += 2 ** bit_no
@@ -69,11 +69,11 @@ class BASIC09FloatingPoint:
         print(f"\tmantissa value: dez.: {self.mantissa}")
         print("\tmantissa bytes: dez.: {} hex: {}".format(
             repr(self.mantissa_bytes),
-            ", ".join(["$%02x" % i for i in self.mantissa_bytes])
+            ", ".join([f"${i:02x}" for i in self.mantissa_bytes])
         ))
         print(f"\tmatissa-sign..: hex: ${self.mantissa_sign:02x}")
         byte_list = self.get_bytes()
-        print(f"\tbinary........: hex: {', '.join([('$%02x' % i) for i in byte_list])}")
+        print(f"\tbinary........: hex: {', '.join([(f'${i:02x}') for i in byte_list])}")
         print("\texponent |            mantissa             | mantissa-sign")
         print("\t" + " ".join(
             [f'{i:08b}' for i in byte_list]
@@ -81,7 +81,7 @@ class BASIC09FloatingPoint:
         print()
 
     def __repr__(self):
-        return f"<BinaryFloatingPoint {self.value:f}: {', '.join([('$%02x' % i) for i in self.get_bytes()])}>"
+        return f"<BinaryFloatingPoint {self.value:f}: {', '.join([(f'${i:02x}') for i in self.get_bytes()])}>"
 
 
 if __name__ == "__main__":
@@ -99,7 +99,7 @@ if __name__ == "__main__":
     #    areas = range(0, 3) + ["..."] + range(0x7e, 0x83) + ["..."] + range(0xfd, 0x100)
 
     # 16 Bit test values
-    areas = list(range(0, 3))
+    areas = list(range(3))
     areas += ["..."] + list(range(0x7f, 0x82))  # sign change in 8 Bit range
     areas += ["..."] + list(range(0xfe, 0x101))  # end of 8 Bit range
     areas += ["..."] + list(range(0x7ffe, 0x8003))  # sign change in 16 Bit range
@@ -110,4 +110,4 @@ if __name__ == "__main__":
             print("\n...\n")
             continue
         fp = BASIC09FloatingPoint(test_value)
-        print(f"${test_value:x} (dez.: {test_value}) -> {' '.join([('$%02x' % i) for i in fp.get_bytes()])}")
+        print(f"${test_value:x} (dez.: {test_value}) -> {' '.join([(f'${i:02x}') for i in fp.get_bytes()])}")

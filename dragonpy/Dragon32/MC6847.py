@@ -42,7 +42,7 @@ class MC6847_TextModeCanvas:
         self.total_width = self.tk_font.width_scaled * self.rows
         self.total_height = self.tk_font.height_scaled * self.columns
 
-        foreground, background = dragon_charmap.get_hex_color(dragon_charmap.NORMAL)
+        _foreground, background = dragon_charmap.get_hex_color(dragon_charmap.NORMAL)
         self.canvas = tkinter.Canvas(root,
                                      width=self.total_width,
                                      height=self.total_height,

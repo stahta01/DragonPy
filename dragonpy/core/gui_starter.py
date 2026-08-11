@@ -15,7 +15,7 @@ import tkinter as tk
 from cli_base.cli_tools.subprocess_utils import verbose_check_call
 from MC6809.core.benchmark import run_benchmark
 from MC6809.utils.humanize import get_python_info
-from rich import print  # noqa
+from rich import print
 
 import dragonpy
 from dragonpy import constants

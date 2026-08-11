@@ -64,7 +64,7 @@ def hex2bin(src, dst, org=0xc000, verbose=True):
         # Display only the dump:
         steps = 32
         for line_data in iter_steps(data, steps=steps):
-            line = " ".join("%02X" % codepoint for codepoint in line_data)
+            line = " ".join(f"{codepoint:02X}" for codepoint in line_data)
             if "10 CE  1 EE" in line or "X7E E5  0" in line:
                 print("*" * 79)
             print(f"${pos:4x} {line}")

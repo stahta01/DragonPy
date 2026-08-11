@@ -105,11 +105,11 @@ class XroarTraceFilter:
                 f"List of the {display_max:d} most called addresses:\n"
             )
 
-        for no, data in enumerate(sorted(list(self.addr_stat.items()), key=lambda x: x[1], reverse=True)):
+        for no, data in enumerate(sorted(self.addr_stat.items(), key=lambda x: x[1], reverse=True)):
             if display_max is not None and no >= display_max:
                 break
             sys.stdout.write(
-                "\tAddress %s called %s times.\n" % data
+                "\tAddress {} called {} times.\n".format(*data)
             )
 
     def get_max_count_filter(self, addr_stat, max_count=10):

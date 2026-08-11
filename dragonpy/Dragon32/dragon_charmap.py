@@ -84,8 +84,8 @@ def get_hex_color(color):
     """
     foreground, background = get_rgb_color(color)
     return (
-        "%02x%02x%02x" % foreground,
-        "%02x%02x%02x" % background,
+        "{:02x}{:02x}{:02x}".format(*foreground),
+        "{:02x}{:02x}{:02x}".format(*background),
     )
 
 
@@ -241,8 +241,8 @@ def create_wiki_page():
         print(f"|{no:d}")
 
         foreground, background = get_rgb_color(item_type)
-        foreground = "#%02x%02x%02x" % foreground
-        background = "#%02x%02x%02x" % background
+        foreground = "#{:02x}{:02x}{:02x}".format(*foreground)
+        background = "#{:02x}{:02x}{:02x}".format(*background)
 
         print(f'| style="color:{foreground}; background-color:{background};" | &#x{codepoint:x};')
         print(f"|{codepoint:d}")

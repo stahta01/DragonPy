@@ -34,7 +34,7 @@ class Test_simple6809_BASIC(Test6809_BASIC_simple6809_Base):
 
     def test_print02(self):
         self.periphery.add_to_input_queue('PRINT "BAR"\r\n')
-        op_call_count, cycles, output = self._run_until_OK()
+        op_call_count, _cycles, output = self._run_until_OK()
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['PRINT "BAR"\r\n', 'BAR\r\n', 'OK\r\n']
@@ -43,7 +43,7 @@ class Test_simple6809_BASIC(Test6809_BASIC_simple6809_Base):
 
     def test_print03(self):
         self.periphery.add_to_input_queue('PRINT 0\r\n')
-        op_call_count, cycles, output = self._run_until_OK()
+        op_call_count, _cycles, output = self._run_until_OK()
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['PRINT 0\r\n', ' 0 \r\n', 'OK\r\n']
@@ -52,7 +52,7 @@ class Test_simple6809_BASIC(Test6809_BASIC_simple6809_Base):
 
     def test_print04(self):
         self.periphery.add_to_input_queue('PRINT 4\r\n')
-        op_call_count, cycles, output = self._run_until_OK()
+        op_call_count, _cycles, output = self._run_until_OK()
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['PRINT 4\r\n', ' 4 \r\n', 'OK\r\n']
@@ -78,7 +78,7 @@ class Test_simple6809_BASIC(Test6809_BASIC_simple6809_Base):
             'A$="B"\r\n'
             '?A$\r\n'
         )
-        op_call_count, cycles, output = self._run_until_OK(
+        _op_call_count, _cycles, output = self._run_until_OK(
             OK_count=2, max_ops=8500
         )
 #         print(op_call_count, cycles, output)
@@ -88,7 +88,7 @@ class Test_simple6809_BASIC(Test6809_BASIC_simple6809_Base):
 
     def test_TM_Error(self):
         self.periphery.add_to_input_queue('X="Y"\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=3500)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=3500)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['X="Y"\r\n', '?TM ERROR\r\n', 'OK\r\n']
@@ -98,7 +98,7 @@ class Test_simple6809_BASIC(Test6809_BASIC_simple6809_Base):
 class Test_simple6809_BASIC_Float1(Test6809_BASIC_simple6809_Base):
     def test_print_float(self):
         self.periphery.add_to_input_queue('?2.5\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=5500)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=5500)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?2.5\r\n', ' 2.5 \r\n', 'OK\r\n']
@@ -106,7 +106,7 @@ class Test_simple6809_BASIC_Float1(Test6809_BASIC_simple6809_Base):
 
     def test_print_negative_float(self):
         self.periphery.add_to_input_queue('?-3.4\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=6300)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=6300)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?-3.4\r\n', '-3.4 \r\n', 'OK\r\n']
@@ -114,7 +114,7 @@ class Test_simple6809_BASIC_Float1(Test6809_BASIC_simple6809_Base):
 
     def test_print_rounded_float(self):
         self.periphery.add_to_input_queue('?1.123456789\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=15000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=15000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?1.123456789\r\n', ' 1.12345679 \r\n', 'OK\r\n']
@@ -122,7 +122,7 @@ class Test_simple6809_BASIC_Float1(Test6809_BASIC_simple6809_Base):
 
     def test_division1(self):
         self.periphery.add_to_input_queue('?6/2\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=4500)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=4500)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?6/2\r\n', ' 3 \r\n', 'OK\r\n']
@@ -130,7 +130,7 @@ class Test_simple6809_BASIC_Float1(Test6809_BASIC_simple6809_Base):
 
     def test_division2(self):
         self.periphery.add_to_input_queue('?3/2\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=4500)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=4500)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?3/2\r\n', ' 1.5 \r\n', 'OK\r\n']
@@ -138,7 +138,7 @@ class Test_simple6809_BASIC_Float1(Test6809_BASIC_simple6809_Base):
 
     def test_division3(self):
         self.periphery.add_to_input_queue('?5/3\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=5100)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=5100)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?5/3\r\n', ' 1.66666667 \r\n', 'OK\r\n']
@@ -146,7 +146,7 @@ class Test_simple6809_BASIC_Float1(Test6809_BASIC_simple6809_Base):
 
     def test_multiply1(self):
         self.periphery.add_to_input_queue('?3*2\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=4500)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=4500)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?3*2\r\n', ' 6 \r\n', 'OK\r\n']
@@ -154,7 +154,7 @@ class Test_simple6809_BASIC_Float1(Test6809_BASIC_simple6809_Base):
 
     def test_multiply2(self):
         self.periphery.add_to_input_queue('?8*-3\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=5100)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=5100)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?8*-3\r\n', '-24 \r\n', 'OK\r\n']
@@ -164,7 +164,7 @@ class Test_simple6809_BASIC_Float1(Test6809_BASIC_simple6809_Base):
 class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
     def test_ABS(self):
         self.periphery.add_to_input_queue('?ABS(-2)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=7900)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=7900)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?ABS(-2)\r\n', ' 2 \r\n', 'OK\r\n']
@@ -172,7 +172,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_ATN(self):
         self.periphery.add_to_input_queue('?ATN(2)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=17200)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=17200)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?ATN(2)\r\n', ' 1.10714872 \r\n', 'OK\r\n']
@@ -180,7 +180,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_COS(self):
         self.periphery.add_to_input_queue('?COS(3)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=15000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=15000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?COS(3)\r\n', '-.989992497 \r\n', 'OK\r\n']
@@ -188,7 +188,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_EXP(self):
         self.periphery.add_to_input_queue('?EXP(10)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=14000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=14000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?EXP(10)\r\n', ' 22026.4658 \r\n', 'OK\r\n']
@@ -196,7 +196,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_FIX(self):
         self.periphery.add_to_input_queue('?FIX(-7.4)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=11000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=11000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?FIX(-7.4)\r\n', '-7 \r\n', 'OK\r\n']
@@ -204,7 +204,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_INT(self):
         self.periphery.add_to_input_queue('?INT(-7.4)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=11000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=11000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?INT(-7.4)\r\n', '-8 \r\n', 'OK\r\n']
@@ -212,7 +212,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_LOG(self):
         self.periphery.add_to_input_queue('?LOG(2)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=13000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=13000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?LOG(2)\r\n', ' .693147181 \r\n', 'OK\r\n']
@@ -223,7 +223,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
         value = 0x5b
         self.cpu.memory.write_byte(addr, value)
         self.periphery.add_to_input_queue(f'?PEEK({addr})\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=9000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=9000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output, [
             f'?PEEK({addr:d})\r\n',
@@ -236,7 +236,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
         value = 12
         self.cpu.memory.write_byte(addr, 0xff)
         self.periphery.add_to_input_queue(f'POKE{addr:d},{value:d}\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=4600)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=4600)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output, [
             f'POKE{addr:d},{value:d}\r\n',
@@ -246,7 +246,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_RND(self):  # FIXME: How to test is better?
         self.periphery.add_to_input_queue('?RND(1)\r\n')  # will always return 1
-        op_call_count, cycles, output = self._run_until_OK(max_ops=9000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=9000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?RND(1)\r\n', ' 1 \r\n', 'OK\r\n']
@@ -254,7 +254,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_SGN(self):
         self.periphery.add_to_input_queue('?SGN(10):?SGN(0):?SGN(-3)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=21000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=21000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output, [
             '?SGN(10):?SGN(0):?SGN(-3)\r\n',
@@ -264,7 +264,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_SIN(self):
         self.periphery.add_to_input_queue('?SIN(12)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=15000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=15000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?SIN(12)\r\n', '-.536572917 \r\n', 'OK\r\n']
@@ -272,7 +272,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_SQR(self):
         self.periphery.add_to_input_queue('?SQR(2)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=20000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=20000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?SQR(2)\r\n', ' 1.41421356 \r\n', 'OK\r\n']
@@ -280,7 +280,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_TAN(self):
         self.periphery.add_to_input_queue('?TAN(5)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=20400)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=20400)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?TAN(5)\r\n', '-3.38051501 \r\n', 'OK\r\n']
@@ -288,7 +288,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_CHR(self):
         self.periphery.add_to_input_queue('?CHR$(64)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=6000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=6000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?CHR$(64)\r\n', '@\r\n', 'OK\r\n']
@@ -296,7 +296,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_HEX(self):
         self.periphery.add_to_input_queue('?HEX$(30)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=6100)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=6100)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?HEX$(30)\r\n', '1E\r\n', 'OK\r\n']
@@ -304,7 +304,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_STR(self):
         self.periphery.add_to_input_queue('?STR$(12.34)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=12000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=12000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?STR$(12.34)\r\n', ' 12.34\r\n', 'OK\r\n']
@@ -312,7 +312,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_LEFT(self):
         self.periphery.add_to_input_queue('?LEFT$("ABCD",2)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=8000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=8000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?LEFT$("ABCD",2)\r\n', 'AB\r\n', 'OK\r\n']
@@ -320,7 +320,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_MID(self):
         self.periphery.add_to_input_queue('?MID$("ABCDE",2,3)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=10000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=10000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?MID$("ABCDE",2,3)\r\n', 'BCD\r\n', 'OK\r\n']
@@ -328,7 +328,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_RIGHT(self):
         self.periphery.add_to_input_queue('?RIGHT$("ABCD",2)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=8000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=8000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?RIGHT$("ABCD",2)\r\n', 'CD\r\n', 'OK\r\n']
@@ -336,7 +336,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_STRING(self):
         self.periphery.add_to_input_queue('?STRING$(4,"*")\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=8000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=8000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?STRING$(4,"*")\r\n', '****\r\n', 'OK\r\n']
@@ -344,7 +344,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_ASC(self):
         self.periphery.add_to_input_queue('X$="@":?ASC(X$)\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=15000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=15000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['X$="@":?ASC(X$)\r\n', ' 64 \r\n', 'OK\r\n']
@@ -352,7 +352,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_INSTR(self):
         self.periphery.add_to_input_queue('?INSTR(2,"ABCDABCD","A")\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=13000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=13000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?INSTR(2,"ABCDABCD","A")\r\n', ' 5 \r\n', 'OK\r\n']
@@ -360,7 +360,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_LEN(self):
         self.periphery.add_to_input_queue('?LEN("FOO")\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=7500)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=7500)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?LEN("FOO")\r\n', ' 3 \r\n', 'OK\r\n']
@@ -368,7 +368,7 @@ class Test_simple6809_BASIC_NumericFunctions(Test6809_BASIC_simple6809_Base):
 
     def test_VAL(self):
         self.periphery.add_to_input_queue('?VAL("12")\r\n')
-        op_call_count, cycles, output = self._run_until_OK(max_ops=8000)
+        _op_call_count, _cycles, output = self._run_until_OK(max_ops=8000)
 #         print(op_call_count, cycles, output)
         self.assertEqual(output,
                          ['?VAL("12")\r\n', ' 12 \r\n', 'OK\r\n']
@@ -380,7 +380,7 @@ class Test_simple6809_BASIC_Float2(Test6809_BASIC_simple6809_Base):
         reference = BASIC09FloatingPoint(value)
         reference_bytes = reference.get_bytes()
         ram = self.cpu.memory.ram._mem[start:end + 1]
-        if not ram == reference_bytes:
+        if ram != reference_bytes:
             self.cpu.memory.ram.print_dump(start, end)
             reference.print_values()
             self.assertEqual(ram, reference_bytes)
@@ -416,7 +416,7 @@ class Test_simple6809_BASIC_Float2(Test6809_BASIC_simple6809_Base):
         #        areas = range(0x10000) # Takes very long ;)
 
         # 16 Bit test values
-        areas = list(range(0, 3))
+        areas = list(range(3))
         areas += ["..."] + list(range(0x7f, 0x82))  # sign change in 8 Bit range
         areas += ["..."] + list(range(0xfe, 0x101))  # end of 8 Bit range
         areas += ["..."] + list(range(0x7ffe, 0x8003))  # sign change in 16 Bit range
@@ -444,7 +444,7 @@ class Test_simple6809_BASIC_Float2(Test6809_BASIC_simple6809_Base):
 
             self.assertEqual(ram, reference)
 
-            if not ram == reference:
+            if ram != reference:
                 failed.append(test_value)
 #                print "*** ERROR:"
 #                print "in RAM...:", ", ".join(["$%02x" % i for i in ram])
@@ -464,7 +464,7 @@ class Test_simple6809_BASIC_Float2(Test6809_BASIC_simple6809_Base):
 
     def test_FPA0_to_D(self):
         # 16 Bit test values
-        areas = list(range(0, 2))
+        areas = list(range(2))
         areas += ["..."] + list(range(0x7f, 0x82))  # sign change in 8 Bit range
         areas += ["..."] + list(range(0xfe, 0x101))  # end of 8 Bit range
         areas += ["..."] + list(range(0x7fff, 0x8002))  # sign change in 16 Bit range
@@ -493,7 +493,7 @@ class Test_simple6809_BASIC_Float2(Test6809_BASIC_simple6809_Base):
         and compare.
         """
         # 8 Bit test values
-        areas = list(range(0, 3))
+        areas = list(range(3))
         areas += ["..."] + list(range(0x7f, 0x82))  # sign change in 8 Bit range
         areas += ["..."] + list(range(0xfe, 0x100))  # end of 8 Bit range
 
@@ -516,7 +516,7 @@ class Test_simple6809_BASIC_Float2(Test6809_BASIC_simple6809_Base):
         #        areas = range(0x100) # Takes long ;)
 
         # 8 Bit test values
-        areas = list(range(0, 3))
+        areas = list(range(3))
         areas += ["..."] + list(range(0x7f, 0x82))  # sign change in 8 Bit range
         areas += ["..."] + list(range(0xfe, 0x100))  # end of 8 Bit range
 
@@ -544,7 +544,7 @@ class Test_simple6809_BASIC_Float2(Test6809_BASIC_simple6809_Base):
 
             self.assertEqual(ram, reference)
 
-            if not ram == reference:
+            if ram != reference:
                 failed.append(test_value)
 #                print "*** ERROR:"
 #                print "in RAM...:", ", ".join(["$%02x" % i for i in ram])

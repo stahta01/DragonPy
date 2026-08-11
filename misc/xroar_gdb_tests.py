@@ -57,7 +57,7 @@ class XroarGDB:
         sys.stderr.write("done.\n")
 
     def print_recv_interval(self):
-        print(f"recv: {repr(self.s.recv(1024))}")
+        print(f"recv: {self.s.recv(1024)!r}")
         if self.running:
             t = threading.Timer(0.5, self.print_recv_interval)
             t.deamon = True

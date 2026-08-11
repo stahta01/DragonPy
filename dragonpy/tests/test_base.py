@@ -12,7 +12,7 @@
 import hashlib
 import logging
 import os
-import pickle as pickle
+import pickle
 import queue
 import sys
 import tempfile
@@ -63,7 +63,7 @@ class BaseCPUTestCase(BaseTestCase):
             self.assertLess(-1, cell, f"${cell:x} < 0")
             self.assertGreater(0x100, cell, f"${cell:x} > 0xff")
         log.debug("memory load at $%x: %s", start,
-                  ", ".join(["$%x" % i for i in mem])
+                  ", ".join([f"${i:x}" for i in mem])
                   )
         self.cpu.memory.load(start, mem)
         if end is None:
@@ -177,7 +177,7 @@ class Test6809_BASIC_simple6809_Base(BaseCPUTestCase):
                 '(C) 1982 BY MICROSOFT\r\n'
                 '\r\n'
                 'OK\r\n'
-            ), f"Outlines are: {repr(cls.periphery.output_lines)}"
+            ), f"Outlines are: {cls.periphery.output_lines!r}"
             # Save CPU state
             init_state = cls.cpu.get_state()
             with open(cls.TEMP_FILE, "wb") as f:
@@ -275,7 +275,7 @@ class Test6809_sbc09_Base(BaseCPUTestCase):
             # Check if machine is ready
             assert cls.periphery.output == (
                 'Welcome to BUGGY version 1.0\r\n'
-            ), f"Outlines are: {repr(cls.periphery.output)}"
+            ), f"Outlines are: {cls.periphery.output!r}"
             # Save CPU state
             init_state = cls.cpu.get_state()
             with open(cls.TEMP_FILE, "wb") as f:

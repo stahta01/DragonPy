@@ -134,9 +134,8 @@ class MOS6522VIA:
         if switch_orb == 0x10:
             if self.snd_select != 14:
                 self.snd_regs[self.snd_select] = self.via_ora
-        elif switch_orb == 0x18:
-            if ((self.via_ora & 0xf0) == 0x00):
-                self.snd_select = self.via_ora & 0x0f
+        elif switch_orb == 0x18 and ((self.via_ora & 0xf0) == 0x00):
+            self.snd_select = self.via_ora & 0x0f
 
     def alg_update(self):
         switch_orb = self.via_orb & 0x06

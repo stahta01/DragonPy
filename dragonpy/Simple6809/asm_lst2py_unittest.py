@@ -12,7 +12,7 @@ class CodeLine:
         self.comment = comment
 
     def __str__(self):
-        code = ", ".join(["0x%02x" % i for i in self.code_values])
+        code = ", ".join([f"0x{i:02x}" for i in self.code_values])
         if self.comment:
             return f"{code}, # {self.statement:<20} ; {self.comment}"
         else:
@@ -36,7 +36,7 @@ for line in ASM_CODE.splitlines():
 
     code = line[5:34]
     code_values = [int(i, 16) for i in code.split(" ") if i.strip()]
-    print(" ".join(["%02x" % i for i in code_values]))
+    print(" ".join([f"{i:02x}" for i in code_values]))
 
     statement = line[34:66].strip()
     print(f"{statement!r}")

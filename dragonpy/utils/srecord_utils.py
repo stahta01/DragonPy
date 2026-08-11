@@ -44,7 +44,7 @@ def int_to_padded_hex_byte(integer):
     hex_byte = to_hex[xpos + 1: len(to_hex)].upper()
 
     if len(hex_byte) == 1:
-        hex_byte = ''.join(['0', hex_byte])
+        hex_byte = f'0{hex_byte}'
 
     return hex_byte
 
@@ -86,10 +86,7 @@ def validate_srec_checksum(srec):
     checksum = srec[len(srec) - 2:]
 
     # Strip the original checksum and compare with the computed one
-    if compute_srec_checksum(srec[:len(srec) - 2]) == int(checksum, 16):
-        return True
-    else:
-        return False
+    return compute_srec_checksum(srec[:len(srec) - 2]) == int(checksum, 16)
 
 
 def get_readable_string(integer):
@@ -141,7 +138,7 @@ def offset_byte_in_data(target_data, offset, target_byte_pos, readable=False, wr
     else:
         offset_byte = int_to_padded_hex_byte(int_value)
 
-    return ''.join([prefix, offset_byte, suffix])
+    return f'{prefix}{offset_byte}{suffix}'
 
 
 # offset can be from -255 to 255
@@ -151,7 +148,7 @@ def offset_data(data_section, offset, readable=False, wraparound=False):
         see offset_byte_in_data for more information
         Returns: the entire data section + offset on each byte
     """
-    for pos in range(0, len(data_section) / 2):
+    for pos in range(len(data_section) / 2):
         data_section = offset_byte_in_data(data_section, offset, pos, readable, wraparound)
 
     return data_section

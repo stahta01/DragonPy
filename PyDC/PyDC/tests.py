@@ -301,7 +301,6 @@ class TestDragon32Conversion(unittest.TestCase):
         """
         TODO: Test if wav/cas has more than 256Bytes code (code in more than one block)
         """
-        pass
 
 
 if __name__ == '__main__':

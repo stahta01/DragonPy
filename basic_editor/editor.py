@@ -173,7 +173,7 @@ class EditorWindow:
         self.filepath = os.path.normpath(os.path.abspath(filepath))
         self.current_dir, self.filename = os.path.split(self.filepath)
 
-        self.root.title(f"{self.base_title} - {repr(self.filename)}")
+        self.root.title(f"{self.base_title} - {self.filename!r}")
 
     def command_load_file(self):
         infile = filedialog.askopenfile(

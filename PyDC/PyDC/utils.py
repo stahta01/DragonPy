@@ -353,7 +353,7 @@ class TextLevelMeter:
     def __init__(self, max_value, width):
         self.max_value = max_value
 
-        fill_len = int(round((width - 3) / 2))
+        fill_len = round((width - 3) / 2)
         fill = " " * fill_len
         self.source_msg = "|" + fill + "|" + fill + "|"
 
@@ -361,9 +361,9 @@ class TextLevelMeter:
         self.max_width = fill_len
 
     def feed(self, value):
-        value = int(round(
+        value = round(
             float(value) / self.max_value * self.max_width + self.offset
-        ))
+        )
         return self.source_msg[:value] + "*" + self.source_msg[value + 1:]
 
 
@@ -683,7 +683,7 @@ def get_word(byte_iterator):
     try:
         word = (byte_values[0] << 8) | byte_values[1]
     except TypeError as err:
-        raise TypeError(f"Can't build word from {repr(byte_values)}: {err}")
+        raise TypeError(f"Can't build word from {byte_values!r}: {err}")
     return word
 
 
@@ -721,10 +721,10 @@ def sinus_values(count, max_value):
     '|                  *                  |'
     """
     count -= 1
-    for index in range(0, count + 1):
+    for index in range(count + 1):
         angle = 360.0 / count * index
         y = math.sin(math.radians(angle)) * max_value
-        y = int(round(y))
+        y = round(y)
         yield y
 
 
@@ -766,7 +766,7 @@ def sinus_values_by_hz(framerate, hz, max_value):
     >>> len(values) # 44100 / 1200Hz = 36,75
     37
     """
-    count = int(round(float(framerate) / float(hz)))
+    count = round(float(framerate) / float(hz))
     count += 1
     values = tuple(sinus_values(count, max_value))
     values = values[1:]
@@ -780,7 +780,7 @@ def hz2duration(hz, framerate):
     >>> hz2duration(hz=2400, framerate=44100)
     18
     """
-    return int(round(float(framerate) / hz))
+    return round(float(framerate) / hz)
 
 
 def duration2hz(duration, framerate):
@@ -790,7 +790,7 @@ def duration2hz(duration, framerate):
     >>> duration2hz(duration=18, framerate=44100)
     2450
     """
-    return int(round(float(framerate) / duration))
+    return round(float(framerate) / duration)
 
 
 if __name__ == "__main__":

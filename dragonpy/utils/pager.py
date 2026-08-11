@@ -428,26 +428,26 @@ def _manual_test_console():
     echo("<" + "-" * (getwidth() - 2) + ">")
     getch()
     print("^ note there is no newline when the next character is printed")
-    print("")
+    print()
     print("At least this part works similar on all platforms. It is just\n"
           "the state of the console after the last character on the line\n"
           "is printed that is different.")
-    print("")
+    print()
     echo("--<enter>--")
     getch()
-    print("")
+    print()
 
     print("\nBut there is one special case.")
-    print("")
+    print()
     print("It is when the next character is a newline.")
-    print("")
+    print()
     print("The following test prints line equal to the width of the\n"
           "console, waits for <enter>, then outputs newline '\\n',\n"
           "waits for another key press, then outputs 'x' char.")
-    print("")
+    print()
     echo("--<enter>--")
     getch()
-    print("")
+    print()
 
     echo("<" + "-" * (getwidth() - 2) + ">")
     getch()
@@ -457,28 +457,28 @@ def _manual_test_console():
     getch()
 
     print("\n^ here is the difference:")
-    print("")
+    print()
     print("On Windows you will get:\n"
           "  <----------->\n"
           "  \n"
           "  x")
-    print("")
+    print()
     print("Linux will show you:\n"
           "  <----------->\n"
           "  x")
-    print("")
+    print()
     echo("--<enter>--")
     getch()
-    print("")
+    print()
 
     print("\nThe next test will fill the screen with '1' digits\n"
           "numbering each line staring from 1.")
-    print("")
+    print()
     print("It works the same on Linux and Windows, because the next\n"
           "character after the last on the line is not linefeed.\n")
     echo("--<enter>--")
     getch()
-    print("")
+    print()
     numwidth = len(str(getwidth()))
     strlen = getwidth() - numwidth - 2  # 2 = '. ' after the line number
     filler = '1' * strlen
@@ -487,24 +487,24 @@ def _manual_test_console():
         sys.stdout.write(lineno + filler)
     echo("--<enter>--")
     getch()
-    print("")
+    print()
 
     print("\nNext test prints this source code using page() function")
-    print("")
+    print()
     echo("--<enter>--")
     getch()
-    print("")
+    print()
     content = open(__file__)
     page(content)
     echo("--<enter>--")
     getch()
-    print("")
+    print()
 
 
 def _manual_test_getch():
     echo("\n")
     # special keys that return single byte as a result of keypress
-    keys = 'a b c ENTER ESC'.split()
+    keys = ['a', 'b', 'c', 'ENTER', 'ESC']
     for key in keys:
         if key in globals():
             value = globals()[key][0]
@@ -521,7 +521,7 @@ def _manual_test_getch():
 def _manual_test_getchars():
     echo("\n")
     # special keys
-    keys = 'ENTER LEFT UP RIGHT DOWN ESC'.split()
+    keys = ['ENTER', 'LEFT', 'UP', 'RIGHT', 'DOWN', 'ESC']
     for key in keys:
         value = globals()[key]
         echo(f"Press {key} key: ")

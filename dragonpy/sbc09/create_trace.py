@@ -50,7 +50,7 @@ def create_v09_trace(commands, timeout, max_newlines=None):
                        )
     print(f"Started with timeout: {timeout:f}sec.")
 
-    commands = "".join(["%s\n" % cmd for cmd in commands])
+    commands = "".join([f"{cmd}\n" for cmd in commands])
     print(f"Commands: {commands!r}")
     proc.stdin.write(commands)
     proc.stdin.flush()

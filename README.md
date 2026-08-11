@@ -180,31 +180,33 @@ usage: ./dev-cli.py [-h] {coverage,install,lint,mypy,nox,pip-audit,publish,test,
 
 
 
-╭─ options ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ -h, --help    show this help message and exit                                                                        │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ subcommands ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ (required)                                                                                                           │
-│   • coverage  Run tests and show coverage report.                                                                    │
-│   • install   Install requirements and 'dragonpy' via pip as editable.                                               │
-│   • lint      Check/fix code style by run: "ruff check --fix"                                                        │
-│   • mypy      Run Mypy (configured in pyproject.toml)                                                                │
-│   • nox       Run nox                                                                                                │
-│   • pip-audit                                                                                                        │
-│               Run pip-audit check against current requirements files                                                 │
-│   • publish   Build and upload this project to PyPi                                                                  │
-│   • test      Run unittests                                                                                          │
-│   • update    Update dependencies (uv.lock) and git pre-commit hooks                                                 │
-│   • update-readme-history                                                                                            │
-│               Update project history base on git commits/tags in README.md Will be exited with 1 if the README.md    │
-│               was updated otherwise with 0.                                                                          │
-│                                                                                                                      │
-│               Also, callable via e.g.:                                                                               │
-│                   python -m cli_base update-readme-history -v                                                        │
-│   • update-test-snapshot-files                                                                                       │
-│               Update all test snapshot files (by remove and recreate all snapshot files)                             │
-│   • version   Print version and exit                                                                                 │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ options ──────────────────────────────────────────────────────────────────────────────╮
+│ -h, --help    show this help message and exit                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ subcommands ──────────────────────────────────────────────────────────────────────────╮
+│ (required)                                                                             │
+│   • coverage  Run tests and show coverage report.                                      │
+│   • install   Install requirements and 'dragonpy' via pip as editable.                 │
+│   • lint      Check/fix code style by run: "ruff check --fix"                          │
+│   • mypy      Run Mypy (configured in pyproject.toml)                                  │
+│   • nox       Run nox                                                                  │
+│   • pip-audit                                                                          │
+│               Run pip-audit check against current requirements files                   │
+│   • publish   Build and upload this project to PyPi                                    │
+│   • test      Run unittests                                                            │
+│   • update    Update dependencies (uv.lock) and git pre-commit hooks                   │
+│   • update-readme-history                                                              │
+│               Update project history base on git commits/tags in README.md             │
+│                                                                                        │
+│               Will be exited with 1 if the README.md was updated otherwise with 0.     │
+│                                                                                        │
+│               Also, callable via e.g.:                                                 │
+│                   python -m cli_base update-readme-history -v                          │
+│   • update-test-snapshot-files                                                         │
+│               Update all test snapshot files (by remove and recreate all snapshot      │
+│               files)                                                                   │
+│   • version   Print version and exit                                                   │
+╰────────────────────────────────────────────────────────────────────────────────────────╯
 ```
 [comment]: <> (✂✂✂ auto generated dev help end ✂✂✂)
 
@@ -477,6 +479,15 @@ To make a new release, do this:
 [comment]: <> (✂✂✂ auto generated history start ✂✂✂)
 
 * [v0.10.0](https://github.com/jedie/DragonPy/compare/v0.9.3...v0.10.0)
+  * 2026-08-11 - Update requirements
+  * 2026-08-05 - Bump cryptography from 46.0.7 to 50.0.0
+  * 2026-07-10 - Bump pip from 25.3 to 26.1.2
+  * 2026-06-20 - Bump msgpack from 1.1.2 to 1.2.1
+  * 2026-05-29 - Bump uv from 0.11.6 to 0.11.15
+  * 2026-04-10 - Bump uv from 0.9.26 to 0.11.6
+  * 2026-04-08 - Bump cryptography from 46.0.6 to 46.0.7
+  * 2026-03-30 - Bump pygments from 2.19.2 to 2.20.0
+  * 2026-03-29 - Bump cryptography from 46.0.3 to 46.0.6
   * 2026-01-26 - Apply manageprojects updates
   * 2025-12-09 - Update via manageprojects
   * 2025-07-28 - update requirements + remove obsolete requirements.txt

@@ -3,7 +3,7 @@ from typing import Annotated
 import tyro
 from cli_base.cli_tools.verbosity import setup_logging
 from cli_base.tyro_commands import TyroVerbosityArgType
-from rich import print  # noqa
+from rich import print
 
 from dragonpy.cli_app import app
 from dragonpy.components.rom import ROMFileError
@@ -34,7 +34,7 @@ def download_roms(machine: TyroMachineArgType, verbosity: TyroVerbosityArgType):
     print(f'Download ROMs for {machines}')
     success = 0
     for machine_name in machines:
-        machine_run_func, machine_cfg = machine_dict[machine_name]
+        _machine_run_func, machine_cfg = machine_dict[machine_name]
         print(f'Download / test ROM for {machine_name}:')
 
         for rom in machine_cfg.DEFAULT_ROMS:

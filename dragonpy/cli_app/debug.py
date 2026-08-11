@@ -1,6 +1,6 @@
 import logging
 
-from rich import print  # noqa
+from rich import print
 
 from dragonpy.cli_app import app
 

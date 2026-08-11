@@ -36,7 +36,7 @@ log = logging.getLogger("PyDC")
 
 class CodeLine:
     def __init__(self, line_pointer, line_no, code):
-        assert isinstance(line_no, int), f"Line number not integer, it's: {repr(line_no)}"
+        assert isinstance(line_no, int), f"Line number not integer, it's: {line_no!r}"
         self.line_pointer = line_pointer
         self.line_no = line_no
         self.code = code
@@ -48,7 +48,7 @@ class CodeLine:
         return tuple(string2codepoint(self.get_ascii_codeline()))
 
     def __repr__(self):
-        return f"<CodeLine pointer: {repr(self.line_pointer)} line no: {repr(self.line_no)} code: {repr(self.code)}>"
+        return f"<CodeLine pointer: {self.line_pointer!r} line no: {self.line_no!r} code: {self.code!r}>"
 
 
 class FileContent:
@@ -71,7 +71,7 @@ class FileContent:
             except ValueError:
                 etype, evalue, etb = sys.exc_info()
                 evalue = etype(
-                    f"Error split line: {evalue} (line: {repr(line)})"
+                    f"Error split line: {evalue} (line: {line!r})"
                 )
                 raise etype(evalue).with_traceback(etb)
             line_number = int(line_number)
@@ -253,7 +253,7 @@ class FileContent:
             try:
                 line_number, code = code.split(" ", 1)
             except ValueError as err:
-                print(f"\nERROR: Splitting linenumber in {repr(code)}: {err}")
+                print(f"\nERROR: Splitting linenumber in {code!r}: {err}")
                 break
 
             try:
@@ -274,7 +274,7 @@ class FileContent:
 
     def get_as_codepoints(self):
         result = []
-        delim = list(string2codepoint("\r"))[0]
+        delim = next(iter(string2codepoint("\r")))
         for code_line in self.code_lines:
             result.append(delim)
             result += list(code_line.get_as_codepoints())
@@ -335,7 +335,7 @@ class CassetteFile:
         raw_filename = codepoints[:8]
 
         self.filename = codepoints2string(raw_filename).rstrip()
-        print(f"\nFilename: {repr(self.filename)}")
+        print(f"\nFilename: {self.filename!r}")
 
         self.file_type = codepoints[8]
 
@@ -352,7 +352,7 @@ class CassetteFile:
             raise NotImplementedError("Binary files are not supported, yet.")
 
         self.ascii_flag = codepoints[9]
-        log.info(f"Raw ASCII flag is: {repr(self.ascii_flag)}")
+        log.info(f"Raw ASCII flag is: {self.ascii_flag!r}")
         if self.ascii_flag == self.cfg.BASIC_TOKENIZED:
             self.is_tokenized = True
         elif self.ascii_flag == self.cfg.BASIC_ASCII:
@@ -535,7 +535,7 @@ class Cassette:
             self.buffer2file()
             self.current_file = CassetteFile(self.cfg)
             self.current_file.create_from_wave(block)
-            log.info(f"Add file {repr(self.current_file)}")
+            log.info(f"Add file {self.current_file!r}")
             self.files.append(self.current_file)
         elif block_type == self.cfg.DATA_BLOCK:
             # store code until end marker
@@ -646,21 +646,21 @@ class Cassette:
         for codepoint in self.codepoint_stream():
             if isinstance(codepoint, (tuple, list)):
                 for item in codepoint:
-                    assert isinstance(item, int), f"Codepoint {repr(codepoint)} is not int/hex"
+                    assert isinstance(item, int), f"Codepoint {codepoint!r} is not int/hex"
             else:
-                assert isinstance(codepoint, int), f"Codepoint {repr(codepoint)} is not int/hex"
+                assert isinstance(codepoint, int), f"Codepoint {codepoint!r} is not int/hex"
             wav.write_codepoint(codepoint)
 
         wav.close()
 
     def write_cas(self, destination_file):
-        log.info(f"Create {repr(destination_file)}...")
+        log.info(f"Create {destination_file!r}...")
 
         def _write(f, codepoint):
             try:
                 f.write(chr(codepoint))
             except ValueError as err:
-                log.error(f"Value error with {repr(codepoint)}: {err}")
+                log.error(f"Value error with {codepoint!r}: {err}")
                 raise
 
         with open(destination_file, "wb") as f:
@@ -671,7 +671,7 @@ class Cassette:
                 else:
                     _write(f, codepoint)
 
-        print(f"\nFile {repr(destination_file)} saved.")
+        print(f"\nFile {destination_file!r} saved.")
 
     def write_bas(self, destination_file):
         dest_filename = os.path.splitext(destination_file)[0]
@@ -680,13 +680,13 @@ class Cassette:
             bas_filename = file_obj.filename  # Filename from CSAVE argument
 
             out_filename = f"{dest_filename}_{bas_filename}.bas"
-            log.info(f"Create {repr(out_filename)}...")
+            log.info(f"Create {out_filename!r}...")
             with open(out_filename, "w") as f:
                 for line in file_obj.file_content.get_ascii_codeline():
                     if self.cfg.case_convert:
                         line = line.lower()
                     f.write(f"{line}\n")
-            print(f"\nFile {repr(out_filename)} saved.")
+            print(f"\nFile {out_filename!r} saved.")
 
     def pprint_codepoint_stream(self):
         log_level = LOG_LEVEL_DICT[3]
@@ -701,7 +701,7 @@ class Cassette:
                 print(hex(codepoint), end=' ')
             except TypeError as err:
                 raise TypeError(
-                    f"\n\nERROR with '{repr(codepoint)}': {err}"
+                    f"\n\nERROR with '{codepoint!r}': {err}"
                 )
 
 

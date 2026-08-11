@@ -123,4 +123,4 @@ class TokenWindow:
     ###########################################################################
 
     def set_token_info(self, event=None):
-        line, column = self.text.index(tkinter.INSERT).split('.')
+        _line, _column = self.text.index(tkinter.INSERT).split('.')
